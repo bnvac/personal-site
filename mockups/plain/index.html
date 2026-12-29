@@ -3,8 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* One column of text. The only picture is a CubeSat you can spin; pointing at a
-   project swaps it for a screenshot of that project. */
+/* One column of text. The only picture is a CubeSat you can spin. */
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:#1b1b1b;color-scheme:light;font:16px/1.6 Geist,system-ui,sans-serif}
 main{max-width:1040px;margin:auto;padding:88px 24px 72px;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:0 72px}
@@ -15,42 +14,26 @@ nav{display:flex;gap:18px}
 nav a{color:#6d6d6d;text-decoration:none}nav a:hover{color:#000}
 p{margin:0 0 18px}.sub{color:#6d6d6d;margin-bottom:28px}
 .t a{color:inherit;text-decoration-color:#b9b9b9;text-underline-offset:3px}.t a:hover{text-decoration-color:#000}
-ul{list-style:none;margin:6px -12px 30px;padding:0}
-li a.row{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;padding:9px 12px;border-radius:7px;text-decoration:none}
-li a.row:hover,li a.row:focus-visible{background:#f3f3f2}
-.row b{font-weight:500}.row small{display:block;font-size:14px;color:#6d6d6d}
 aside{grid-column:2;grid-row:1/span 2;position:sticky;top:88px;height:340px}
 aside svg{width:100%;height:340px;cursor:grab;touch-action:pan-y;display:block}
 aside svg:active{cursor:grabbing}
-aside img{position:absolute;inset:0;width:100%;height:auto;border-radius:8px;border:1px solid #e4e4e2;opacity:0;pointer-events:none;transition:opacity .15s}
-aside img.on{opacity:1}aside.pic svg{opacity:0}
 .post{display:block;text-decoration:none!important;margin:0 -12px 20px;padding:9px 12px;border-radius:7px}
 .post:hover{background:#f3f3f2}.post b{font-weight:500}.post span{display:block;color:#6d6d6d;font-size:14px}
 iframe{width:100%;height:300px;border:1px solid #e4e4e2;border-radius:8px;background:#fff;display:block;margin-bottom:28px}
-@media(max-width:820px){main{display:block;padding-top:40px;max-width:608px}aside{position:static;height:230px;margin:0 0 20px}aside svg{height:230px}aside img{display:none}aside.pic svg{opacity:1}}
-@media(max-width:480px){li a.row{grid-template-columns:minmax(0,1fr);gap:0}}
-@media(prefers-reduced-motion:reduce){aside img{transition:none}}
+@media(max-width:820px){main{display:block;padding-top:40px;max-width:608px}aside{position:static;height:230px;margin:0 0 20px}aside svg{height:230px}}
 </style></head><body><main>
 <header><h1>Ben Vaccaro</h1><nav><a href="#writing">writing</a><a href="https://bnvac.com/" target="_blank">wallet</a></nav></header>
 <aside id="a"><svg id="sat" role="img" aria-label="A wireframe CubeSat. Drag to spin it."></svg></aside>
 <div class="t">
 <p class="sub">builds satellites, radios and software</p>
 <p>I'm a senior at Millis High School in Massachusetts. I lead a student CubeSat team at <a href="https://www.ll.mit.edu">MIT Lincoln Laboratory</a> and work on a wireless brain–computer interface at <a href="https://solderable.dev">Solderable</a>. Last summer I helped put radar on a drone at <a href="https://bwsi.mit.edu">MIT Beaver Works</a> and built research tools at <a href="https://www.synthica.org">Synthica</a>.</p>
-<p>I also tested AlphaFold against 233 real protein structures. It does worse on viruses, and a paper is <a href="https://bnvac.com/alphafold/">on the way</a>.</p>
-<p>Some things I've made:</p>
-<ul id="p"></ul>
 <p id="writing">Sometimes I write things down.</p>
 <a class="post" href="https://bnvac.substack.com/p/operation-summer-26"><b>Operation Summer 26</b><span>My plan to take over the world and maybe get some stuff done this summer</span></a>
 <iframe src="https://bnvac.substack.com/embed" title="Subscribe to Ben's Substack" loading="lazy"></iframe>
 <p><a href="https://github.com/bnvac">GitHub</a>, <a href="https://www.linkedin.com/in/bnvac">LinkedIn</a>, <a href="https://instagram.com/bnvac">Instagram</a>, or email benvaccaro@proton.me.</p>
 </div></main>
 <script>{
-const P=[['intraweb','intraweb','a local web for your neighborhood, no internet needed','Rust'],['backoffice','Backoffice','keeps track of every part in a workshop','Runs on a Raspberry Pi'],['stdnt','stdnt.xyz','650+ free things for students in one place',''],['baselayer','baselayer','build a NixOS config in your browser',''],['hearth','Hearth','a private Linux for engineers',''],['watch','T watch','tells you when the next train is, from your wrist','1st place overall, MIT Blueprint']];
-const U={stdnt:'https://stdnt.xyz/',watch:'https://blueprint.hackmit.org'},$=i=>document.getElementById(i),a=$('a');
-$('p').innerHTML=P.map(([k,n,d,s])=>`<li><a class="row" data-k="${k}" href="${U[k]||`https://bnvac.com/${k}/`}"><b>${n}</b><span>${d}${s?`<small>${s}</small>`:''}</span></a></li>`).join('');
-a.insertAdjacentHTML('beforeend',P.map(([k])=>`<img id="i-${k}" src="../img/${k}.jpg" alt="">`).join(''));
-const show=k=>{a.classList.toggle('pic',!!k);P.forEach(([q])=>$('i-'+q).classList.toggle('on',q===k))};
-document.querySelectorAll('.row').forEach(r=>{r.onpointerenter=r.onfocus=()=>show(r.dataset.k);r.onpointerleave=r.onblur=()=>show()});
+const $=i=>document.getElementById(i);
 // CubeSat: a 1U box, four panels, rails and antennas, projected by hand
 const L=[],q=(...v)=>v.forEach((p,i)=>L.push([p,v[(i+1)%v.length]]));
 for(const y of[-1,1])q([-1,y,-1],[1,y,-1],[1,y,1],[-1,y,1]);
@@ -60,7 +43,7 @@ for(let i=0;i<20;i++){const t=n=>[.34*Math.cos(n*Math.PI/10),.34*Math.sin(n*Math
 for(const s of[-1,1]){q([s,-1,-.9],[s*3,-1,-.9],[s*3,-1,.9],[s,-1,.9]);for(const x of[1.5,2,2.5])L.push([[s*x,-1,-.9],[s*x,-1,.9]]);L.push([[s,-1,0],[s*3,-1,0]]);L.push([[s*.5,1,-s*.5],[s*1.1,2.3,-s*1.2]])}
 const svg=$('sat');let ry=.6,rx=.45,drag=null;
 svg.innerHTML=L.map(()=>'<line stroke="#1b1b1b" stroke-width="1.3" stroke-linecap="round"/>').join('');const E=[...svg.children];
-function draw(){const w=svg.clientWidth,h=svg.clientHeight,k=Math.min(w/7.4,h/5.2),pr=([x,y,z])=>{const X=x*Math.cos(ry)+z*Math.sin(ry),Z=z*Math.cos(ry)-x*Math.sin(ry),Y=y*Math.cos(rx)-Z*Math.sin(rx),D=Z*Math.cos(rx)+y*Math.sin(rx),f=9/(9-D);return[w/2+X*k*f,h/2-Y*k*f,D]};
+function draw(){const w=svg.clientWidth,h=svg.clientHeight,k=Math.min(w/7.4,h/5.9),pr=([x,y,z])=>{const X=x*Math.cos(ry)+z*Math.sin(ry),Z=z*Math.cos(ry)-x*Math.sin(ry),Y=y*Math.cos(rx)-Z*Math.sin(rx),D=Z*Math.cos(rx)+y*Math.sin(rx),f=9/(9-D);return[w/2+X*k*f,h/2-Y*k*f,D]};
 L.forEach(([m,n],i)=>{const A=pr(m),B=pr(n),e=E[i];e.setAttribute('x1',A[0]);e.setAttribute('y1',A[1]);e.setAttribute('x2',B[0]);e.setAttribute('y2',B[1]);e.setAttribute('opacity',Math.max(.22,Math.min(1,.62+(A[2]+B[2])*.13)))})}
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 (function loop(){if(!drag&&!still)ry+=.005;draw();if(!still||drag)requestAnimationFrame(loop)})();

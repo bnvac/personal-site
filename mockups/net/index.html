@@ -1,69 +1,59 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Ben's page on the Net</title>
+<html lang="en"><head><meta charset="utf-8"><title>Ben Vaccaro on the Net</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
 <style>
-/* A 1999 homepage kept short: tiled background, one centred column, pixel art
-   drawn in the script below so nothing here is a borrowed GIF. */
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:#000;color-scheme:light;font:18px/1.45 "Times New Roman",Tinos,Times,serif;text-align:center;overflow-x:clip}
-main{max-width:660px;margin:auto;padding:26px 18px 40px;background:#fff;min-height:100vh}
-h1{font-size:clamp(30px,6vw,40px);line-height:1.1;margin:10px 0}
-canvas,.px{image-rendering:pixelated}
-.big{width:192px;height:auto;display:block;margin:14px auto}
-.mq{overflow:hidden;white-space:nowrap;margin:16px 0;color:#00f;font:bold 22px "Comic Sans MS","Comic Neue",cursive}
-.mq span{display:inline-block;padding-left:100%;animation:m 16s linear infinite}
+/* Laid out like a real 1999 homepage: everything centred straight on top of the
+   tiled background. All the pixel art is drawn by the script, no borrowed GIFs. */
+*{box-sizing:border-box}
+body{margin:0;padding:8px;color:#000;color-scheme:light;background:#fff;font:16px/1.3 "Times New Roman",Tinos,Times,serif;text-align:center;overflow-x:clip;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff}
+canvas{image-rendering:pixelated;vertical-align:middle}
+h1{font-size:32px;margin:14px 0}h2{font:bold 24px/1.25 "Comic Sans MS","Comic Neue",cursive;color:#00f;margin:20px 0}
+.mq{overflow:hidden;white-space:nowrap}.mq h2{display:inline-block;padding-left:100%;animation:m 18s linear infinite;margin:14px 0}
 @keyframes m{to{transform:translateX(-100%)}}
-hr{border:0;height:10px;margin:22px 0;background:repeating-linear-gradient(135deg,#000 0 10px,#ffd800 10px 20px)}
-a{color:#00f}a:visited{color:#808}a:hover{color:#f00}
-h2{font:bold 22px "Comic Sans MS","Comic Neue",cursive;color:#c00;margin:0 0 8px}
-ul{list-style:none;padding:0;margin:0 auto;display:inline-block;text-align:left}
-li{padding:4px 0 4px 32px;background:var(--dot) 0 8px/20px no-repeat;image-rendering:pixelated}
-.blue{background:#00f;color:#ff0;font:15px/1.5 "Courier New",monospace;padding:10px 12px;margin:22px 0}.blue a{color:#fff}
-.new{color:#f00;font:bold 13px "Comic Sans MS","Comic Neue",cursive;animation:b 1s steps(2) infinite}@keyframes b{50%{opacity:0}}
+.up{display:flex;align-items:center;justify-content:center;gap:8px}.up canvas{flex:none}
+.art{font:900 46px/1 Impact,"Arial Black",sans-serif;font-style:italic;text-shadow:none;background:linear-gradient(90deg,#e00,#f80,#dd0,#0a0,#06f,#a0f);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 8px;-webkit-text-stroke:1px #000}
+.strip{background:#00f;color:#ff0;font:15px/1.4 "Courier New",monospace;margin:22px 0;padding:3px 6px;text-shadow:none}.strip a{color:#fff}
 iframe{width:100%;max-width:480px;height:300px;border:4px ridge #bbb;background:#fff}
-.btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:20px 0 6px}
-.btns a{width:88px;height:31px;display:grid;place-items:center;font:bold 11px/1.05 Verdana,sans-serif;text-decoration:none;border:2px outset #ddd}
-.btns a:active{border-style:inset}
-@media(prefers-reduced-motion:reduce){.mq span{animation:none;padding:0;white-space:normal}.mq{white-space:normal}.new{animation:none}}
-</style></head><body><main>
-<h1>Ben Vaccaro's page on the Net</h1>
-<canvas class="big" id="ufo" width="32" height="20" role="img" aria-label="A pixel satellite flying a pirate flag"></canvas>
-<div class="mq"><span>WELCOME ABOARD!! the satellite team won grants and is building VERSION 2 !!</span></div>
-<p><b>hello!</b> i'm ben, a high school senior from Millis, Massachusetts and part-time <b>space pirate</b>. i build satellites, radar, circuit boards and software. enjoy your stay</p>
+#skull{animation:s 3s linear infinite;margin:26px 0 20px}@keyframes s{to{transform:rotate(360deg)}}
+@media(max-width:480px){h1{font-size:28px}h2{font-size:21px}.art{font-size:38px}}
+@media(prefers-reduced-motion:reduce){.mq{white-space:normal}.mq h2{animation:none;padding:0}#skull{animation:none}}
+</style></head><body>
+<h1>Ben Vaccaro's Web-Site on the Net <canvas id="star" width="12" height="12" style="width:48px"></canvas></h1>
+<canvas id="blink" width="100" height="16" style="width:250px" role="img" aria-label="Ben Vaccaro"></canvas>
+<div class="mq"><h2>NEW UPDATE 12/29/26: this page is now 100% more PIRATE</h2></div>
 <hr>
-<h2>things i made</h2>
-<ul>
-<li><a href="https://bnvac.com/intraweb/">intraweb</a>, an internet that works without the internet</li>
-<li><a href="https://bnvac.com/backoffice/">Backoffice</a>, so i stop buying the same ESP32 twice</li>
-<li><a href="https://stdnt.xyz/">stdnt.xyz</a>, 650+ free things for students</li>
-<li><a href="https://bnvac.com/baselayer/">baselayer</a>, click buttons and get a NixOS config</li>
-<li><a href="https://bnvac.com/hearth/">Hearth</a>, my own Linux (it has a campfire)</li>
-</ul>
-<p class="blue">ben here. i also have a fancier Web-site that is a leather wallet. it opens and everything!! see it at <a href="https://bnvac.com/">bnvac.com</a></p>
-<h2>my newsletter <span class="new">NEW!</span></h2>
-<p>latest: <a href="https://bnvac.substack.com/p/operation-summer-26">Operation Summer 26</a><br><i>My plan to take over the world and maybe get some stuff done this summer</i></p>
+<p><b>hello! you have found the OFFICIAL Ben Vaccaro page, broadcasting live from Millis, Massachusetts. please wipe your feet and stay as long as you want!</b></p>
+<div class="up"><canvas class="gl" width="16" height="16" style="width:44px"></canvas><h2>UPDATE: i have a NEWSLETTER now!! sign up below!!</h2><canvas class="gl" width="16" height="16" style="width:44px"></canvas></div>
+<div><span class="art">SPACE</span></div>
+<canvas id="ufo" width="32" height="20" style="width:192px;margin:8px 0" role="img" aria-label="A satellite flying a pirate flag"></canvas>
+<div><span class="art">PIRATE</span></div>
+<p class="strip">ben here. i also run another Web-site, and it is a leather wallet (you can open it!!). go look inside: <a href="https://bnvac.com">https://bnvac.com</a></p>
 <iframe src="https://bnvac.substack.com/embed" title="Subscribe to Ben's Substack" loading="lazy"></iframe>
-<div class="btns">
-<a href="https://github.com/bnvac" style="background:#222;color:#fff">GitHub</a>
-<a href="https://www.linkedin.com/in/bnvac" style="background:#0a5fb4;color:#fff">LinkedIn</a>
-<a href="https://instagram.com/bnvac" style="background:#d6256f;color:#fff">Instagram</a>
-<a href="https://bnvac.com/hearth/" style="background:#cfe6ff;color:#1c3f77">NixOS<br>NOW!</a>
-<a href="https://bnvac.com/intraweb/" style="background:#ffd800;color:#000">works<br>offline</a>
-</div>
-<p>e-mail: benvaccaro@proton.me</p>
-</main>
+<p><b>find me on <a href="https://github.com/bnvac">GitHub</a>, <a href="https://www.linkedin.com/in/bnvac">LinkedIn</a> and <a href="https://instagram.com/bnvac">Instagram</a></b></p>
+<canvas id="skull" width="16" height="14" style="width:112px" role="img" aria-label="A spinning skull"></canvas>
 <script>{
 const C={k:'#111',w:'#fff',g:'#aeb6c2',d:'#6b7482',b:'#1f4fe0',c:'#7fc4ff',y:'#ffd800',r:'#e01b24'};
 // body of the satellite, 32 wide; the flag and panel glint are animated on top
 const S=['..............kk................','..............kk................','..............kk................','..............kk................','..............kk................','..............kk................','.............kkkk...............','............kggggk..............','kkkkkkkkkkk.kgwwgk.kkkkkkkkkkk..','kbcbkbcbkbk.kgwwgk.kbkbcbkbcbk..','kcbbkcbbkck.kggggk.kckcbbkcbbk..','kbbbkbbbkbkkkgyygkkkbkbbbkbbbk..','kkkkkkkkkkk.kgyygk.kkkkkkkkkkk..','kbcbkbcbkbk.kggggk.kbkbcbkbcbk..','kcbbkcbbkck.kgddgk.kckcbbkcbbk..','kkkkkkkkkkk.kgddgk.kkkkkkkkkkk..','............kggggk..............','.............kkkk...............','............k....k..............','...........k......k.............'];
 const F=['kkkkkkkkkkk','kkkwwwwwkkk','kkkwkwkwkkk','kkkwwwwwkkk','kkkkwkwkkkk','kkkkkkkkkkk'];
-const px=(x,m,ox,oy,wave)=>m.forEach((r,y)=>[...r].forEach((c,i)=>{if(C[c]){x.fillStyle=C[c];x.fillRect(ox+i,oy+y+(wave&&i>8?(wave>>1)%2:0),1,1)}}));
-const cv=document.getElementById('ufo'),x=cv.getContext('2d');let t=0;
-const paint=()=>{x.clearRect(0,0,32,20);px(x,S,0,0);px(x,F,16,0,t);x.fillStyle=t%4<2?C.r:C.d;x.fillRect(15,18,1,1);t++};
-paint();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(paint,220);
-const make=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));return`url(${c.toDataURL()})`};
-document.body.style.background=make(40,34,g=>{g.globalAlpha=.42;px(g,S,2,8);px(g,F,18,8)})+' #dfeaff';
-document.body.style.backgroundSize='120px';document.body.style.imageRendering='pixelated';
-document.documentElement.style.setProperty('--dot',make(10,10,g=>px(g,['....yy....','....yy....','...yyyy...','yyyyyyyyyy','.yyyyyyyy.','..yyyyyy..','..yyyyyy..','.yyy..yyy.','.yy....yy.','..........'],0,0)));
+const px=(x,m,ox,oy,w)=>m.forEach((r,y)=>[...r].forEach((c,i)=>{if(C[c]){x.fillStyle=C[c];x.fillRect(ox+i,oy+y+(w&&i>8?(w>>1)%2:0),1,1)}}));
+const $=i=>document.getElementById(i),X=c=>c.getContext('2d');let t=0;
+const star=['.....yy.....','.....yy.....','....yyyy....','....yyyy....','yyyyyyyyyyyy','.yyyyyyyyyy.','..yyyyyyyy..','..yyyyyyyy..','..yyyyyyyy..','.yyyyyyyyyy.','.yyyy..yyyy.','.yy......yy.'];
+const skull=['...kkkkkkkkkk...','..kwwwwwwwwwwk..','.kwwwwwwwwwwwwk.','.kwwwwwwwwwwwwk.','.kwkkkwwwwkkkwk.','.kwkrkwwwwkrkwk.','.kwkkkwwwwkkkwk.','.kwwwwwkkwwwwwk.','..kwwwwkkwwwwk..','...kwwwwwwwwk...','...kwkwkwkwwk...','...kwkwkwkwwk...','...kwwwwwwwwk...','....kkkkkkkk....'];
+function frame(){
+  let x=X($('ufo'));x.clearRect(0,0,32,20);px(x,S,0,0);px(x,F,16,0,t);x.fillStyle=t%4<2?C.r:C.d;x.fillRect(15,18,1,1);
+  // star turning on its axis: squash the columns
+  x=X($('star'));x.clearRect(0,0,12,12);const w=Math.max(.15,Math.abs(Math.cos(t*.45)));x.save();x.translate(6,0);x.scale(w,1);px(x,star,-6,0);x.restore();
+  // a turning globe: land scrolls behind a round mask
+  document.querySelectorAll('.gl').forEach(c=>{const g=X(c);g.clearRect(0,0,16,16);for(let y=0;y<16;y++)for(let i=0;i<16;i++){const a=i-7.5,b=y-7.5,d=a*a+b*b;if(d>62)continue;const lon=Math.asin(Math.max(-1,Math.min(1,a/Math.sqrt(63-b*b))))*5+t*.9,land=Math.sin(lon*.55)+Math.sin(lon*.31+b*.7)+Math.cos(b*.6)>.75;g.fillStyle=d>47?'#0b2a66':land?'#25a33c':'#2f7df0';g.fillRect(i,y,1,1)}g.fillStyle='#fff';g.fillRect(4,3,2,1);g.fillRect(3,4,1,2)});
+  // blinkie: chasing lights round a name plate
+  x=X($('blink'));x.fillStyle='#111';x.fillRect(0,0,100,16);const dot=(i,a,b)=>{x.fillStyle=(i+t)%2?C.y:C.r;x.fillRect(a,b,2,2)};let n=0;
+  for(let i=0;i<25;i++){dot(n++,i*4+1,0);dot(n+i,i*4+1,14)}for(let j=1;j<4;j++){dot(j,0,j*4);dot(j+1,98,j*4)}
+  x.fillStyle='#fff';'BEN  VACCARO'.split('').forEach((ch,i)=>{const G={B:'110101110101110',E:'111100110100111',N:'101111111111101',V:'101101101101010',A:'010101111101101',C:'011100100100011',R:'110101110101101',O:'010101101101010'}[ch];if(G)[...G].forEach((v,k)=>+v&&x.fillRect(16+i*6+k%3,5+(k/3|0),1,1))});
+  t++}
+frame();px(X($('skull')),skull,0,0);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(frame,200);
+const c=document.createElement('canvas');c.width=38;c.height=30;const g=X(c);g.globalAlpha=.36;px(g,S,2,5);px(g,F,18,5);
+document.body.style.background=`#fff url(${c.toDataURL()}) 0 0/clamp(90px,10vw,150px)`;document.body.style.imageRendering='pixelated';
 }</script></body></html>
