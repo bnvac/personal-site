@@ -14,40 +14,21 @@ nav{display:flex;gap:0 24px;color:#737373}nav a{color:inherit;text-decoration:no
 p{margin:0 0 32px}
 p a,footer a{color:inherit;text-decoration-color:#a3a3a3;text-decoration-thickness:1px;text-underline-offset:3px}p a:hover,footer a:hover{text-decoration-color:#000}
 iframe{display:block;width:100%;height:300px;border:1px solid #e5e5e5;border-radius:8px;background:#fff}
-svg{display:block;width:min(471px,100%);height:372px;margin:32px auto;cursor:grab;touch-action:pan-y;overflow:visible}svg:active{cursor:grabbing}
+img{display:block;width:100%;height:auto;margin:56px 0 48px}
 footer div{display:flex;align-items:center;gap:16px}footer span{color:#737373}
 footer hr{flex:1;border:0;border-top:1px dotted #bdbdbd;margin:0}
-@media(max-width:640px){main{padding:48px 16px}nav{flex-direction:column;text-align:right}.tag{margin-top:-20px}svg{height:290px}}
+@media(max-width:640px){main{padding:48px 16px}nav{flex-direction:column;text-align:right}.tag{margin-top:-20px}img{width:100vw;margin:40px -16px 36px}}
 </style></head><body><main>
 <header><h1>Ben Vaccaro</h1><nav><a href="../net/index.html">???</a><a href="https://bnvac.substack.com">blog</a></nav></header>
 <p class="tag"><span>likes</span> satellites <span>&amp;</span> radios</p>
 <p>I’m a senior at Millis High School. I lead a CubeSat team at <a href="https://www.ll.mit.edu">MIT Lincoln Laboratory</a> and work at <a href="https://solderable.dev">Solderable</a>. Previously, I worked at <a href="https://www.synthica.org">Synthica</a> and studied radar at <a href="https://bwsi.mit.edu">MIT Beaver Works</a>. I organize hackathons with <a href="https://hackclub.com">Hack Club</a> and captain a <a href="https://seaperch.org">SeaPerch</a> underwater robotics team.</p>
 <p>I write about what I’m up to on <a href="https://bnvac.substack.com">my blog</a>.</p>
 <iframe src="https://bnvac.substack.com/embed" title="Subscribe to Ben's Substack" loading="lazy"></iframe>
-<svg id="sat" role="img" aria-label="A wireframe CubeSat. Drag to spin it."></svg>
+<img src="../img/boston-1440.webp" srcset="../img/boston-720.webp 720w, ../img/boston-1440.webp 1440w" sizes="(max-width:768px) 100vw, 720px" width="1440" height="332" alt="The Boston skyline and Zakim Bridge, drawn in dots">
 <footer>
 <div><span>GitHub</span><hr><a href="https://github.com/bnvac">@bnvac</a></div>
 <div><span>LinkedIn</span><hr><a href="https://www.linkedin.com/in/bnvac">in/bnvac</a></div>
 <div><span>Instagram</span><hr><a href="https://instagram.com/bnvac">@bnvac</a></div>
 <div><span>Email</span><hr><a href="mailto:benvaccaro@proton.me">benvaccaro@proton.me</a></div>
 </footer>
-</main><script>{
-const $=i=>document.getElementById(i);
-// CubeSat: a 1U box, four panels, rails and antennas, projected by hand
-const L=[],q=(...v)=>v.forEach((p,i)=>L.push([p,v[(i+1)%v.length]]));
-for(const y of[-1,1])q([-1,y,-1],[1,y,-1],[1,y,1],[-1,y,1]);
-for(const x of[-1,1])for(const z of[-1,1])L.push([[x,-1.18,z],[x,1.18,z]]);
-q([-.55,-.55,1],[.55,-.55,1],[.55,.55,1],[-.55,.55,1]);
-for(let i=0;i<20;i++){const t=n=>[.34*Math.cos(n*Math.PI/10),.34*Math.sin(n*Math.PI/10),1.14];L.push([t(i),t(i+1)])}
-for(const s of[-1,1]){q([s,-1,-.9],[s*3,-1,-.9],[s*3,-1,.9],[s,-1,.9]);for(const x of[1.5,2,2.5])L.push([[s*x,-1,-.9],[s*x,-1,.9]]);L.push([[s,-1,0],[s*3,-1,0]]);L.push([[s*.5,1,-s*.5],[s*1.1,2.3,-s*1.2]])}
-const svg=$('sat');let ry=.6,rx=.45,drag=null;
-svg.innerHTML=L.map(()=>'<line stroke="#1b1b1b" stroke-width="1.4" stroke-linecap="round"/>').join('');const E=[...svg.children];
-function draw(){const w=svg.clientWidth,h=svg.clientHeight,k=Math.min(w/7.4,h/5.9),pr=([x,y,z])=>{const X=x*Math.cos(ry)+z*Math.sin(ry),Z=z*Math.cos(ry)-x*Math.sin(ry),Y=y*Math.cos(rx)-Z*Math.sin(rx),D=Z*Math.cos(rx)+y*Math.sin(rx),f=9/(9-D);return[w/2+X*k*f,h/2-Y*k*f,D]};
-L.forEach(([m,n],i)=>{const A=pr(m),B=pr(n),e=E[i];e.setAttribute('x1',A[0]);e.setAttribute('y1',A[1]);e.setAttribute('x2',B[0]);e.setAttribute('y2',B[1]);e.setAttribute('opacity',Math.max(.22,Math.min(1,.62+(A[2]+B[2])*.13)))})}
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-(function loop(){if(!drag&&!still)ry+=.005;draw();if(!still||drag)requestAnimationFrame(loop)})();
-svg.onpointerdown=e=>{drag=[e.clientX,e.clientY];svg.setPointerCapture(e.pointerId)};
-svg.onpointermove=e=>{if(!drag)return;ry+=(e.clientX-drag[0])*.01;rx=Math.max(-1.4,Math.min(1.4,rx+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY];if(still)draw()};
-svg.onpointerup=svg.onpointercancel=()=>drag=null;
-const ro=new ResizeObserver(draw);ro.observe(svg);
-}</script></body></html>
+</main></body></html>
