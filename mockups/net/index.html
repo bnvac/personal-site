@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ben's page on the Net</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+<style>
+/* A 1999 homepage kept short: tiled background, one centred column, pixel art
+   drawn in the script below so nothing here is a borrowed GIF. */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#000;color-scheme:light;font:18px/1.45 "Times New Roman",Tinos,Times,serif;text-align:center;overflow-x:clip}
+main{max-width:660px;margin:auto;padding:26px 18px 40px;background:#fff;min-height:100vh}
+h1{font-size:clamp(30px,6vw,40px);line-height:1.1;margin:10px 0}
+canvas,.px{image-rendering:pixelated}
+.big{width:192px;height:auto;display:block;margin:14px auto}
+.mq{overflow:hidden;white-space:nowrap;margin:16px 0;color:#00f;font:bold 22px "Comic Sans MS","Comic Neue",cursive}
+.mq span{display:inline-block;padding-left:100%;animation:m 16s linear infinite}
+@keyframes m{to{transform:translateX(-100%)}}
+hr{border:0;height:10px;margin:22px 0;background:repeating-linear-gradient(135deg,#000 0 10px,#ffd800 10px 20px)}
+a{color:#00f}a:visited{color:#808}a:hover{color:#f00}
+h2{font:bold 22px "Comic Sans MS","Comic Neue",cursive;color:#c00;margin:0 0 8px}
+ul{list-style:none;padding:0;margin:0 auto;display:inline-block;text-align:left}
+li{padding:4px 0 4px 32px;background:var(--dot) 0 8px/20px no-repeat;image-rendering:pixelated}
+.blue{background:#00f;color:#ff0;font:15px/1.5 "Courier New",monospace;padding:10px 12px;margin:22px 0}.blue a{color:#fff}
+.new{color:#f00;font:bold 13px "Comic Sans MS","Comic Neue",cursive;animation:b 1s steps(2) infinite}@keyframes b{50%{opacity:0}}
+iframe{width:100%;max-width:480px;height:300px;border:4px ridge #bbb;background:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:20px 0 6px}
+.btns a{width:88px;height:31px;display:grid;place-items:center;font:bold 11px/1.05 Verdana,sans-serif;text-decoration:none;border:2px outset #ddd}
+.btns a:active{border-style:inset}
+@media(prefers-reduced-motion:reduce){.mq span{animation:none;padding:0;white-space:normal}.mq{white-space:normal}.new{animation:none}}
+</style></head><body><main>
+<h1>Ben Vaccaro's page on the Net</h1>
+<canvas class="big" id="ufo" width="32" height="20" role="img" aria-label="A pixel satellite flying a pirate flag"></canvas>
+<div class="mq"><span>WELCOME ABOARD!! the satellite team won grants and is building VERSION 2 !!</span></div>
+<p><b>hello!</b> i'm ben, a high school senior from Millis, Massachusetts and part-time <b>space pirate</b>. i build satellites, radar, circuit boards and software. enjoy your stay</p>
+<hr>
+<h2>things i made</h2>
+<ul>
+<li><a href="https://bnvac.com/intraweb/">intraweb</a>, an internet that works without the internet</li>
+<li><a href="https://bnvac.com/backoffice/">Backoffice</a>, so i stop buying the same ESP32 twice</li>
+<li><a href="https://stdnt.xyz/">stdnt.xyz</a>, 650+ free things for students</li>
+<li><a href="https://bnvac.com/baselayer/">baselayer</a>, click buttons and get a NixOS config</li>
+<li><a href="https://bnvac.com/hearth/">Hearth</a>, my own Linux (it has a campfire)</li>
+</ul>
+<p class="blue">ben here. i also have a fancier Web-site that is a leather wallet. it opens and everything!! see it at <a href="https://bnvac.com/">bnvac.com</a></p>
+<h2>my newsletter <span class="new">NEW!</span></h2>
+<p>latest: <a href="https://bnvac.substack.com/p/operation-summer-26">Operation Summer 26</a><br><i>My plan to take over the world and maybe get some stuff done this summer</i></p>
+<iframe src="https://bnvac.substack.com/embed" title="Subscribe to Ben's Substack" loading="lazy"></iframe>
+<div class="btns">
+<a href="https://github.com/bnvac" style="background:#222;color:#fff">GitHub</a>
+<a href="https://www.linkedin.com/in/bnvac" style="background:#0a5fb4;color:#fff">LinkedIn</a>
+<a href="https://instagram.com/bnvac" style="background:#d6256f;color:#fff">Instagram</a>
+<a href="https://bnvac.com/hearth/" style="background:#cfe6ff;color:#1c3f77">NixOS<br>NOW!</a>
+<a href="https://bnvac.com/intraweb/" style="background:#ffd800;color:#000">works<br>offline</a>
+</div>
+<p>e-mail: benvaccaro@proton.me</p>
+</main>
+<script>{
+const C={k:'#111',w:'#fff',g:'#aeb6c2',d:'#6b7482',b:'#1f4fe0',c:'#7fc4ff',y:'#ffd800',r:'#e01b24'};
+// body of the satellite, 32 wide; the flag and panel glint are animated on top
+const S=['..............kk................','..............kk................','..............kk................','..............kk................','..............kk................','..............kk................','.............kkkk...............','............kggggk..............','kkkkkkkkkkk.kgwwgk.kkkkkkkkkkk..','kbcbkbcbkbk.kgwwgk.kbkbcbkbcbk..','kcbbkcbbkck.kggggk.kckcbbkcbbk..','kbbbkbbbkbkkkgyygkkkbkbbbkbbbk..','kkkkkkkkkkk.kgyygk.kkkkkkkkkkk..','kbcbkbcbkbk.kggggk.kbkbcbkbcbk..','kcbbkcbbkck.kgddgk.kckcbbkcbbk..','kkkkkkkkkkk.kgddgk.kkkkkkkkkkk..','............kggggk..............','.............kkkk...............','............k....k..............','...........k......k.............'];
+const F=['kkkkkkkkkkk','kkkwwwwwkkk','kkkwkwkwkkk','kkkwwwwwkkk','kkkkwkwkkkk','kkkkkkkkkkk'];
+const px=(x,m,ox,oy,wave)=>m.forEach((r,y)=>[...r].forEach((c,i)=>{if(C[c]){x.fillStyle=C[c];x.fillRect(ox+i,oy+y+(wave&&i>8?(wave>>1)%2:0),1,1)}}));
+const cv=document.getElementById('ufo'),x=cv.getContext('2d');let t=0;
+const paint=()=>{x.clearRect(0,0,32,20);px(x,S,0,0);px(x,F,16,0,t);x.fillStyle=t%4<2?C.r:C.d;x.fillRect(15,18,1,1);t++};
+paint();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(paint,220);
+const make=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));return`url(${c.toDataURL()})`};
+document.body.style.background=make(40,34,g=>{g.globalAlpha=.42;px(g,S,2,8);px(g,F,18,8)})+' #dfeaff';
+document.body.style.backgroundSize='120px';document.body.style.imageRendering='pixelated';
+document.documentElement.style.setProperty('--dot',make(10,10,g=>px(g,['....yy....','....yy....','...yyyy...','yyyyyyyyyy','.yyyyyyyy.','..yyyyyy..','..yyyyyy..','.yyy..yyy.','.yy....yy.','..........'],0,0)));
+}</script></body></html>

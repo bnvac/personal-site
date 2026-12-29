@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ben Vaccaro</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Writing first: the newest Substack post is the largest thing on the page,
+   projects are a quiet picture grid under it. Follows the visitor's theme. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f3,#161616);--card:light-dark(#fff,#212121);--ink:light-dark(#1a1a1a,#ededed);--dim:light-dark(#646464,#a3a3a3);--line:light-dark(#e2e2e0,#333);--hot:light-dark(#c8430a,#ff8a52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:40px 18px 64px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+a{color:inherit;text-decoration:none}
+header{display:flex;gap:18px;align-items:center;margin-bottom:8px}
+header img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 40%}
+h1{font-size:26px;line-height:1.15;margin:0 0 4px}header p{margin:0;color:var(--dim)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.links a{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 13px;font-weight:500;font-size:15px}
+.links a:hover,.card:hover{border-color:var(--dim)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;display:block;overflow:hidden}
+.post{padding:26px 28px 24px}.post time{color:var(--dim);font-size:14px}
+h2{font-size:clamp(28px,5vw,36px);line-height:1.1;margin:6px 0 10px}
+.post p{margin:0 0 14px}.post q{color:var(--dim);quotes:none;display:block;margin-bottom:16px}.post b{color:var(--hot);font-weight:600}
+.sub{padding:0;background:#fff}.sub iframe{width:100%;height:290px;border:0;display:block}
+h3{font-size:18px;margin:18px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid img{width:100%;aspect-ratio:8/5;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--line)}
+.grid div{padding:13px 16px 15px}.grid strong{display:block;font-weight:600}.grid span{color:var(--dim);font-size:15px}
+.jobs{margin:0;padding:6px 20px;list-style:none}.jobs li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line)}.jobs li:first-child{border:0}.jobs span{color:var(--dim);text-align:right}
+footer{color:var(--dim);font-size:15px;margin-top:12px}
+@media(max-width:480px){.post{padding:20px}.grid{gap:10px}.grid div{padding:10px 12px 12px}.grid span{font-size:14px;line-height:1.35;display:block}}
+</style></head><body><main>
+<header><img src="../img/ben.jpg" alt="Ben, giving two thumbs up in a server room"><div><h1>Ben Vaccaro</h1><p>Self-taught hardware and software engineer. High school senior in Millis, MA.</p></div></header>
+<nav class="links"><a href="https://github.com/bnvac">GitHub</a><a href="https://www.linkedin.com/in/bnvac">LinkedIn</a><a href="https://instagram.com/bnvac">Instagram</a><a href="https://bnvac.com/wallet/resume.pdf">Résumé</a><a href="https://bnvac.com/">Wallet</a></nav>
+<a class="card post" href="https://bnvac.substack.com/p/operation-summer-26"><time datetime="2026-06">June 2026</time><h2>Operation Summer 26</h2><p>My plan to take over the world and maybe get some stuff done this summer.</p><q>its sorta weird writing like I have a audience, so im just going to write this more like a note to myself so disregard the rambling and scatterbrainedness (feature not a bug)…</q><b>Read on Substack</b></a>
+<div class="card sub"><iframe src="https://bnvac.substack.com/embed" title="Subscribe to Ben's Substack" loading="lazy"></iframe></div>
+<h3>Projects</h3><div class="grid" id="g"></div>
+<h3>Lately</h3>
+<ul class="card jobs"><li>CubeSat team lead, version 2<span>MIT Lincoln Laboratory</span></li><li>Wireless brain–computer interface<span>Solderable</span></li><li>AlphaFold on viral proteins<span>Marine Biological Laboratory</span></li><li>Radar imaging from a drone<span>MIT Beaver Works</span></li></ul>
+<footer>benvaccaro@proton.me</footer>
+</main><script>{
+document.getElementById('g').innerHTML=[['intraweb','intraweb','A local web for your neighborhood, no internet needed'],['backoffice','Backoffice','Every part in the workshop, tracked'],['stdnt','stdnt.xyz','650+ free things for students'],['hearth','Hearth','A private Linux for engineers'],['baselayer','baselayer','Build a NixOS config in your browser'],['watch','T watch','Train times on your wrist. Won MIT Blueprint']].map(([k,n,d])=>`<a class="card" href="${k==='stdnt'?'https://stdnt.xyz/':k==='watch'?'https://blueprint.hackmit.org':`https://bnvac.com/${k}/`}"><img src="../img/${k}.jpg" alt=""><div><strong>${n}</strong><span>${d}</span></div></a>`).join('');
+}</script></body></html>
